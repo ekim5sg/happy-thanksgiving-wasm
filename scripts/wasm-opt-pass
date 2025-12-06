@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -e
+# Trunk invokes: wasm-opt --output=OUT -O IN.wasm
+out=""
+in=""
+for arg in "$@"; do
+  case "$arg" in
+    --output=*) out="${arg#--output=}" ;;
+    -o=*)       out="${arg#-o=}" ;;
+    -* )        ;;                 # ignore other flags
+    * )         in="$arg" ;;
+  esac
+done
+if [ -z "$in" ] || [ -z "$out" ]; then
+  echo "wasm-opt-pass: could not parse input/output" >&2
+  exit 1
+fi
+cp "$in" "$out"

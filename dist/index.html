@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Thanksgiving — Rust/Yew</title>
+
+  
+<script type="module">
+import init, * as bindings from './happy-thanksgiving-wasm-72f5e1e14b426df2.js';
+const wasm = await init({ module_or_path: './happy-thanksgiving-wasm-72f5e1e14b426df2_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+  
+
+  <style>
+    :root { --bg1:#87ceeb; --bg2:#f7efe1; --accent:#f6d28b; --brown:#8b4513; --orange:#ff8c00; --yellow:#ffd54a; }
+    html,body{margin:0;height:100%;background:linear-gradient(180deg,var(--bg1),var(--bg2));font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial,Apple Color Emoji,Noto Color Emoji;color:#111}
+    #app{min-height:100vh;display:grid;place-items:center;padding:16px}
+    .card{width:min(1100px,96vw);border-radius:24px;box-shadow:0 20px 60px rgba(0,0,0,.15);background:rgba(255,255,255,.8);backdrop-filter:blur(6px);padding:24px;position:relative;overflow:hidden}
+    .header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .title{font-size:clamp(24px,3.2vw,42px);font-weight:800}
+    .countdown{font-variant-numeric:tabular-nums;font-size:clamp(18px,2vw,28px);background:#fff;padding:10px 14px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.1)}
+    .stage{margin-top:10px;font-size:clamp(14px,1.5vw,18px);opacity:.9}
+    .scene{position:relative;margin-top:18px;border-radius:20px;background:linear-gradient(180deg,#b6e1ff,#fff);aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden}
+    @keyframes wobble-slow{0%{transform:rotate(0)}50%{transform:rotate(2deg)}100%{transform:rotate(0)}}
+    @keyframes wobble-fast{0%{transform:rotate(0)}50%{transform:rotate(4deg)}100%{transform:rotate(0)}}
+    .wobble-slow{animation:wobble-slow 3s ease-in-out infinite}
+    .wobble-fast{animation:wobble-fast 1.2s ease-in-out infinite}
+    .leaf{position:absolute;top:-10%;width:18px;height:18px;border-radius:50%;background:radial-gradient(#e07a1f 40%,#b65613 60%);opacity:.9;filter:drop-shadow(0 4px 6px rgba(0,0,0,.15));animation:fall linear infinite}
+    @keyframes fall{0%{transform:translateY(-10vh) translateX(0) rotate(0)}100%{transform:translateY(110%) translateX(40px) rotate(360deg)}}
+    .confetti{position:absolute;inset:0;pointer-events:none}
+    .confetti>i{position:absolute;width:10px;height:14px;background:#ffcc4d;transform:rotate(12deg);animation:conf 2.6s ease-out forwards}
+    @keyframes conf{0%{transform:translateY(-10%) rotate(0)}100%{transform:translateY(110%) rotate(360deg)}}
+    .footer{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .btn{border:none;padding:10px 14px;border-radius:12px;background:#111;color:#fff;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+    .btn:active{transform:translateY(1px)}
+    .sign{position:absolute;bottom:10px;right:12px;background:#fff;border:2px solid #333;border-radius:8px;padding:6px 10px;transform:rotate(-6deg);font-weight:800;box-shadow:0 6px 12px rgba(0,0,0,.2)}
+  </style>
+<link rel="modulepreload" href="./happy-thanksgiving-wasm-72f5e1e14b426df2.js" crossorigin="anonymous" integrity="sha384-LfiHPNHlpC2RHdG9T55k2N/NlDs0XpAJVmnKFrH5krfKDAupka6MlneTDQcxci/X"><link rel="preload" href="./happy-thanksgiving-wasm-72f5e1e14b426df2_bg.wasm" crossorigin="anonymous" integrity="sha384-qEhDZEktqlhcFT3pa+MafQ16DDo5o/GbsrCvzEA5RyH6dgoUems0ci1TeZpZaAdG" as="fetch" type="application/wasm"></head>
+<body>
+  <div id="app"></div>
+</body>
+</html>
